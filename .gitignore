@@ -1,0 +1,22 @@
+# Python
+daemon/.venv/
+daemon/build/
+daemon/dist/
+**/__pycache__/
+*.pyc
+*.pyo
+*.spec
+.pytest_cache/
+
+# Node / Web
+web/node_modules/
+web/dist/
+
+# Native macOS & Release Packaging
+overlay-macos/build/
+dist/
+*.dmg
+*.app/
+
+# OS
+.DS_Store

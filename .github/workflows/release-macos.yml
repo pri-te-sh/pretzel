@@ -1,0 +1,61 @@
+name: Build & Release macOS Desktop App
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: astral-sh/setup-uv@v4
+
+      - name: Install Python daemon & packaging dependencies
+        working-directory: daemon
+        run: |
+          uv venv --python 3.11 .venv
+          uv pip install --python .venv/bin/python -e ".[dev,packaging]"
+
+      - name: Download MediaPipe vision models
+        working-directory: daemon
+        run: |
+          mkdir -p models
+          curl -fsSL "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task" -o models/pose_landmarker_lite.task
+          curl -fsSL "https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/latest/efficientdet_lite0.tflite" -o models/efficientdet_lite0.tflite
+
+      - name: Run daemon tests
+        working-directory: daemon
+        run: .venv/bin/pytest -v
+
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Build Pretzel.app & DMG installer
+        env:
+          PRETZEL_VERSION: ${{ github.ref_name }}
+        run: bash scripts/package-macos.sh
+
+      - name: Upload DMG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pretzel-macOS-arm64-DMG
+          path: dist/*.dmg
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.dmg
+          generate_release_notes: true

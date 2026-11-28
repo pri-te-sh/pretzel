@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="pretzel-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="52%" stop-color="#34f5c5"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="pretzel-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#060911"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#pretzel-bg)"/>
+  <!-- Continuous abstract geometric pretzel knot with centered upright spine node -->
+  <path
+    d="M17 44 C9 37, 10 21, 21 16 C28 13, 32 20, 32 30 C32 40, 38 49, 47 44 C55 39, 54 21, 43 16 C36 13, 32 20, 32 30 C32 40, 26 49, 17 44 Z"
+    stroke="url(#pretzel-grad)"
+    stroke-width="4.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Subtle aligned spine accent rising through the knot center -->
+  <path
+    d="M32 10 V54"
+    stroke="rgba(255,255,255,0.22)"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  <circle cx="32" cy="30" r="4.2" fill="#f8fafc"/>
+</svg>
