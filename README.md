@@ -8,8 +8,8 @@
 **A playful, 100% local-first macOS posture monitor, interactive 3D spine mirror, and voice-guided desk stretch coach — starring your grumpy-cute Pretzel-Hair Sprite.**
 
 [![Download for macOS](https://img.shields.io/badge/Download_for_macOS-Apple_Silicon_.dmg-FF6B4A?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/pri-te-sh/pretzel/releases/latest)
+[![Visit Website](https://img.shields.io/badge/Website-pri--te--sh.github.io/pretzel-F6BE3B?style=for-the-badge&logo=githubpages&logoColor=16161A)](https://pri-te-sh.github.io/pretzel/)
 [![100% Local Privacy](https://img.shields.io/badge/Privacy-100%25_Local_%C2%B7_Zero_Cloud-2CC98F?style=for-the-badge&logo=shieldsdotio&logoColor=16161A)](#privacy-first-by-design)
-[![macOS 13+](https://img.shields.io/badge/macOS-13%2B_Native_Swift-F6BE3B?style=for-the-badge&logo=swift&logoColor=16161A)](#architecture)
 [![MIT License](https://img.shields.io/badge/License-MIT-47B5FF?style=for-the-badge&labelColor=16161A)](LICENSE)
 
 <p>

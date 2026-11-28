@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>Pretzel — Don't Turn Into One | Local-First macOS Posture Buddy</title>
+    <meta
+      name="description"
+      content="A playful, 100% local-first macOS posture monitor, interactive 3D spine mirror, and voice-guided desk stretch coach starring Veebo, your Pretzel-Hair Sprite. Free & open source."
+    />
+    <meta property="og:title" content="🥨 Pretzel — Don't Turn Into One!" />
+    <meta
+      property="og:description"
+      content="100% local-first macOS posture buddy, cel-shaded 3D spine mirror & voice-guided stretch coach. Zero cloud, zero subscriptions."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pri-te-sh.github.io/pretzel/" />
+    <meta property="og:image" content="https://pri-te-sh.github.io/pretzel/assets/pretzel-logo.jpg" />
+    <link rel="icon" type="image/jpeg" href="./assets/pretzel-logo.jpg" />
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #faf4e6;
+        --card: #fffdf7;
+        --ink: #16161a;
+        --muted: #57534e;
+        --mustard: #f6be3b;
+        --mustard-soft: #fff2c7;
+        --coral: #ff6b4a;
+        --coral-ink: #d94826;
+        --coral-soft: #ffe3dc;
+        --mint: #2cc98f;
+        --mint-soft: #d7f9ec;
+        --sky: #47b5ff;
+        --sky-soft: #dff2ff;
+        --scrollbar-track: #f1ead9;
+        --scrollbar-thumb: #9a9182;
+
+        --spring-easing: linear(
+          0, 0.016 0.5%, 0.06 1%, 0.226 2.5%, 0.96 8%, 1.18 14%,
+          1.21 18%, 1.07 28%, 0.95 40%, 1.03 56%, 0.99 76%, 1
+        );
+        --bounce-easing: linear(
+          0, 0.214 14.7%, 0.598 31.9%, 0.999 44.7%,
+          0.807 52.6%, 0.747 59.4%, 0.999 77.4%, 0.949 84.8%, 1
+        );
+
+        accent-color: var(--coral-ink);
+        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+      }
+
+      @supports not (scrollbar-color: auto) {
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+        ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 6px; }
+      }
+
+      * { box-sizing: border-box; }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+
+      body {
+        margin: 0;
+        font-family: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: var(--paper);
+        background-image: radial-gradient(rgba(22, 22, 26, 0.095) 1.25px, transparent 1.25px);
+        background-size: 20px 20px;
+        color: var(--ink);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a { color: inherit; }
+
+      :focus-visible {
+        outline: 3px solid var(--coral-ink);
+        outline-offset: 3px;
+      }
+
+      .container {
+        width: min(1160px, calc(100% - 36px));
+        margin: 0 auto;
+      }
+
+      /* ==================== Sticker Buttons & Pills ==================== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border-radius: 14px;
+        border: 2.5px solid var(--ink);
+        background: var(--card);
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.94rem;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 4px 4px 0 var(--ink);
+        transition: transform 0.24s ease-out, box-shadow 0.14s ease, background-color 0.14s ease;
+        transition-timing-function: var(--bounce-easing), ease, ease;
+      }
+
+      @supports not (animation-timing-function: linear(0, 1)) {
+        .btn {
+          transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1), ease, ease;
+        }
+      }
+
+      .btn:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--ink);
+      }
+
+      .btn:active {
+        transform: translate(1.5px, 1.5px);
+        box-shadow: 1.5px 1.5px 0 var(--ink);
+      }
+
+      .btn-coral {
+        background: var(--coral);
+        color: #fffdf7;
+      }
+
+      .btn-mustard {
+        background: var(--mustard);
+      }
+
+      .btn-mint {
+        background: var(--mint);
+      }
+
+      .btn-sm {
+        padding: 7px 13px;
+        font-size: 0.82rem;
+        border-radius: 11px;
+        border-width: 2px;
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        border: 2px solid var(--ink);
+        background: var(--card);
+        font-size: 0.74rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+
+      .pill-mint { background: var(--mint); }
+      .pill-mustard { background: var(--mustard); }
+      .pill-sky { background: var(--sky-soft); }
+      .pill-coral { background: var(--coral); color: #fffdf7; }
+
+      /* ==================== Sticky Zine Header ==================== */
+      .site-header {
+        position: sticky;
+        top: 12px;
+        z-index: 40;
+        margin-top: 14px;
+      }
+
+      .nav-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 10px 16px;
+        border-radius: 18px;
+        background: var(--card);
+        border: 2.5px solid var(--ink);
+        box-shadow: 5px 5px 0 var(--ink);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        text-decoration: none;
+      }
+
+      .brand-logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        border: 2.5px solid var(--ink);
+        box-shadow: 2.5px 2.5px 0 var(--ink);
+        object-fit: cover;
+        transform: rotate(-3deg);
+        transition: transform 0.28s ease-out;
+        transition-timing-function: var(--bounce-easing);
+      }
+
+      .brand:hover .brand-logo {
+        transform: rotate(4deg) scale(1.07);
+      }
+
+      .brand-text strong {
+        display: block;
+        font-size: 1.24rem;
+        line-height: 1.05;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+      }
+
+      .brand-text span {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .nav-link {
+        padding: 7px 12px;
+        border-radius: 10px;
+        font-size: 0.86rem;
+        font-weight: 800;
+        text-decoration: none;
+        transition: background-color 0.14s ease;
+      }
+
+      .nav-link:hover {
+        background: var(--mustard-soft);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      /* ==================== Hero Spread ==================== */
+      .hero {
+        padding: 36px 0 28px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.92fr);
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .hero-copy {
+        background: var(--card);
+        border: 3px solid var(--ink);
+        border-radius: 26px;
+        padding: 32px 32px 28px;
+        box-shadow: 8px 8px 0 var(--ink);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .hero-stamp-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .hero-title {
+        margin: 0;
+        font-size: clamp(2.35rem, 4.4vw, 3.45rem);
+        line-height: 1.02;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+      }
+
+      .hero-highlight {
+        display: inline-block;
+        padding: 0 12px 3px;
+        border-radius: 12px;
+        background: var(--mustard);
+        border: 2.5px solid var(--ink);
+        box-shadow: 3px 3px 0 var(--ink);
+        transform: rotate(-1.2deg);
+      }
+
+      .hero-desc {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--muted);
+        max-width: 50ch;
+      }
+
+      .hero-cta-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 4px;
+      }
+
+      .btn-download-big {
+        padding: 14px 24px;
+        font-size: 1.02rem;
+      }
+
+      .hero-meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding-top: 10px;
+        border-top: 2px dashed rgba(22, 22, 26, 0.2);
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      /* Interactive Comic Buddy Stage */
+      .hero-stage {
+        position: relative;
+        overflow: hidden;
+        background: var(--mustard-soft);
+        border: 3px solid var(--ink);
+        border-radius: 26px;
+        padding: 22px;
+        box-shadow: 8px 8px 0 var(--ink);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        text-align: center;
+      }
+
+      .stage-sunburst {
+        position: absolute;
+        width: 520px;
+        height: 520px;
+        top: 50%;
+        left: 50%;
+        translate: -50% -50%;
+        border-radius: 50%;
+        background: repeating-conic-gradient(
+          from 0deg,
+          rgba(246, 190, 59, 0.26) 0deg 15deg,
+          transparent 15deg 30deg
+        );
+        pointer-events: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        body:not(.motion-paused) .stage-sunburst {
+          animation: slow-spin 48s linear infinite;
+        }
+        body:not(.motion-paused) .hero-sprite {
+          animation: buddy-bob 2.8s ease-in-out infinite;
+        }
+        body:not(.motion-paused) .hero-sprite.mood-dramatic,
+        body:not(.motion-paused) .hero-sprite.mood-annoyed {
+          animation: buddy-shake 1.1s ease-in-out infinite;
+        }
+      }
+
+      @keyframes slow-spin {
+        from { rotate: 0deg; }
+        to { rotate: 360deg; }
+      }
+
+      @keyframes buddy-bob {
+        0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+        50% { transform: translateY(-9px) rotate(2deg); }
+      }
+
+      @keyframes buddy-shake {
+        0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+        25% { transform: translate3d(-4px, -3px, 0) rotate(-3.5deg); }
+        75% { transform: translate3d(4px, -2px, 0) rotate(3.5deg); }
+      }
+
+      .stage-top {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .hero-sprite-wrap {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .hero-sprite {
+        width: 210px;
+        height: 210px;
+        object-fit: contain;
+        filter: drop-shadow(4px 6px 0 rgba(22, 22, 26, 0.16));
+        user-select: none;
+        cursor: pointer;
+        transition: scale 0.26s ease-out;
+        transition-timing-function: var(--spring-easing);
+      }
+
+      .hero-sprite:hover {
+        scale: 1.06;
+      }
+
+      .comic-bubble {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 360px;
+        padding: 12px 16px;
+        border-radius: 16px;
+        background: var(--card);
+        border: 2.5px solid var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+
+      .comic-bubble small {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--coral-ink);
+        margin-bottom: 3px;
+      }
+
+      .comic-bubble p {
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .mood-picker {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .mood-chip {
+        padding: 6px 11px;
+        border-radius: 999px;
+        border: 2px solid var(--ink);
+        background: var(--card);
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.76rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 2px 2px 0 var(--ink);
+        transition: transform 0.18s ease-out, background-color 0.14s ease;
+      }
+
+      .mood-chip:hover {
+        transform: translateY(-1.5px);
+        background: var(--sky-soft);
+      }
+
+      .mood-chip.active {
+        background: var(--coral);
+        color: #fffdf7;
+      }
+
+      /* ==================== Section Headings ==================== */
+      .section {
+        padding: 30px 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+        font-weight: 900;
+        letter-spacing: -0.03em;
+      }
+
+      .section-head p {
+        margin: 4px 0 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      /* ==================== 5-Mood Comic Strip ==================== */
+      .mood-strip {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .comic-panel {
+        background: var(--card);
+        border: 2.5px solid var(--ink);
+        border-radius: 20px;
+        padding: 16px 14px;
+        box-shadow: 5px 5px 0 var(--ink);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+        transition: transform 0.22s ease-out;
+        transition-timing-function: var(--bounce-easing);
+      }
+
+      .comic-panel:hover {
+        transform: translateY(-4px) rotate(-0.8deg);
+      }
+
+      .comic-panel img {
+        width: 112px;
+        height: 112px;
+        object-fit: contain;
+        filter: drop-shadow(2px 4px 0 rgba(22, 22, 26, 0.14));
+      }
+
+      .comic-panel strong {
+        font-size: 0.92rem;
+        font-weight: 900;
+      }
+
+      .comic-panel p {
+        margin: 0;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .bg-mint-soft { background: var(--mint-soft); }
+      .bg-sky-soft { background: var(--sky-soft); }
+      .bg-mustard-soft { background: var(--mustard-soft); }
+      .bg-coral-soft { background: var(--coral-soft); }
+
+      /* ==================== Feature Bento Grid ==================== */
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .feature-card {
+        background: var(--card);
+        border: 2.5px solid var(--ink);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 5px 5px 0 var(--ink);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .feature-badge {
+        align-self: flex-start;
+        padding: 4px 10px;
+        border-radius: 10px;
+        border: 2px solid var(--ink);
+        font-size: 0.72rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .feature-card h3 {
+        margin: 0;
+        font-size: 1.08rem;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+
+      .feature-card p {
+        margin: 0;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      /* ==================== Privacy Banner ==================== */
+      .privacy-banner {
+        background: var(--mint-soft);
+        border: 3px solid var(--ink);
+        border-radius: 24px;
+        padding: 24px 28px;
+        box-shadow: 7px 7px 0 var(--ink);
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .privacy-stamp {
+        width: 82px;
+        height: 82px;
+        border-radius: 20px;
+        border: 2.5px solid var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+        object-fit: cover;
+        transform: rotate(-4deg);
+      }
+
+      .privacy-banner h2 {
+        margin: 0 0 4px;
+        font-size: 1.38rem;
+        font-weight: 900;
+      }
+
+      .privacy-banner p {
+        margin: 0;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: #292524;
+      }
+
+      /* ==================== Direct Download & Install Strip ==================== */
+      .install-card {
+        background: var(--card);
+        border: 3px solid var(--ink);
+        border-radius: 26px;
+        padding: 28px;
+        box-shadow: 8px 8px 0 var(--ink);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .steps-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .step-box {
+        background: var(--paper);
+        border: 2.5px solid var(--ink);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 4px 4px 0 var(--ink);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .step-num {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 2.5px solid var(--ink);
+        background: var(--mustard);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        font-size: 0.92rem;
+      }
+
+      .step-box h3 {
+        margin: 2px 0 0;
+        font-size: 1rem;
+        font-weight: 900;
+      }
+
+      .step-box p {
+        margin: 0;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .gatekeeper-note {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 14px 18px;
+        border-radius: 16px;
+        border: 2px dashed rgba(22, 22, 26, 0.35);
+        background: var(--mustard-soft);
+      }
+
+      .gatekeeper-note code {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 8px;
+        border: 2px solid var(--ink);
+        background: var(--card);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+
+      /* ==================== Footer ==================== */
+      .site-footer {
+        padding: 28px 0 44px;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-top: 20px;
+        border-top: 2.5px dashed rgba(22, 22, 26, 0.25);
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .footer-links a:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+      }
+
+      /* ==================== Responsive ==================== */
+      @media (max-width: 980px) {
+        .hero-grid,
+        .feature-grid,
+        .steps-row,
+        .privacy-banner {
+          grid-template-columns: 1fr;
+        }
+        .mood-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .privacy-banner {
+          text-align: center;
+          justify-items: center;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .hero-copy {
+          padding: 22px 20px;
+        }
+        .mood-strip {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sticky Indie Comic Navigation -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="nav-bar" aria-label="Main navigation">
+          <a href="#top" class="brand">
+            <img
+              src="./assets/pretzel-logo.jpg"
+              alt="Pretzel tangled stick-figure doodle logo"
+              width="44"
+              height="44"
+              fetchpriority="high"
+              class="brand-logo"
+            />
+            <span class="brand-text">
+              <strong>Pretzel</strong>
+              <span>Don&apos;t Turn Into One</span>
+            </span>
+          </a>
+
+          <div class="nav-links">
+            <a href="#veebo" class="nav-link">Meet Veebo</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#download" class="nav-link">Install</a>
+            <a
+              href="https://github.com/pri-te-sh/pretzel"
+              target="_blank"
+              rel="noreferrer"
+              class="nav-link"
+            >
+              GitHub ↗
+            </a>
+          </div>
+
+          <div class="nav-actions">
+            <button type="button" id="motion-toggle" class="btn btn-sm">
+              Pause Motion
+            </button>
+            <a
+              id="nav-dmg-btn"
+              href="https://github.com/pri-te-sh/pretzel/releases/download/v0.2.0/Pretzel-0.2.0-macOS-arm64.dmg"
+              download
+              class="btn btn-sm btn-coral"
+            >
+              Download .dmg
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO SPREAD -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="hero-stamp-row">
+                <span class="pill pill-mint">100% Local · Zero Cloud</span>
+                <span class="pill pill-sky">Free &amp; Open Source</span>
+              </div>
+
+              <h1 class="hero-title">
+                Stop turning into a <span class="hero-highlight">Pretzel.</span>
+              </h1>
+
+              <p class="hero-desc">
+                A cheerful, zero-bloat native macOS menu bar buddy that watches your posture
+                locally with MediaPipe, mirrors your spine in interactive 3D, and guides desk
+                stretches—with zero cloud uploads and zero guilt trips.
+              </p>
+
+              <div class="hero-cta-row">
+                <a
+                  id="hero-dmg-btn"
+                  href="https://github.com/pri-te-sh/pretzel/releases/download/v0.2.0/Pretzel-0.2.0-macOS-arm64.dmg"
+                  download
+                  class="btn btn-coral btn-download-big"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M5 20h14" />
+                  </svg>
+                  <span id="hero-dmg-label">Download Pretzel for macOS (.dmg)</span>
+                </a>
+                <a
+                  href="https://github.com/pri-te-sh/pretzel"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="btn btn-mustard"
+                >
+                  Star on GitHub ★
+                </a>
+              </div>
+
+              <div class="hero-meta">
+                <span>Apple Silicon (arm64)</span>
+                <span>•</span>
+                <span>macOS 13+ Native Swift</span>
+                <span>•</span>
+                <span id="dmg-meta-ver">v0.2.0 · 103 MB</span>
+                <span>•</span>
+                <span>MIT License</span>
+              </div>
+            </div>
+
+            <!-- Interactive Live Veebo Playground -->
+            <aside class="hero-stage" aria-label="Interactive Pretzel-Hair Sprite preview">
+              <div class="stage-sunburst" aria-hidden="true"></div>
+
+              <div class="stage-top">
+                <span class="pill pill-mustard" id="stage-mood-badge">Mood: Happy</span>
+                <button type="button" id="boop-btn" class="btn btn-sm btn-mustard">
+                  ✨ Boop Veebo!
+                </button>
+              </div>
+
+              <div class="hero-sprite-wrap">
+                <img
+                  id="hero-sprite"
+                  src="./assets/sprite-happy.png"
+                  alt="Veebo, the Pretzel-Hair Sprite smiling with a thumbs up"
+                  width="210"
+                  height="210"
+                  fetchpriority="high"
+                  class="hero-sprite mood-happy"
+                />
+
+                <div class="comic-bubble" role="status" aria-live="polite">
+                  <small>Veebo · Interactive Preview</small>
+                  <p id="hero-speech">
+                    Looking un-pretzeled! Keep that spine tall and I&apos;ll stay quietly in your menu bar.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mood-picker" role="group" aria-label="Try Veebo moods">
+                <button type="button" class="mood-chip active" data-mood="happy">Happy</button>
+                <button type="button" class="mood-chip" data-mood="curious">Curious</button>
+                <button type="button" class="mood-chip" data-mood="annoyed">Grumpy</button>
+                <button type="button" class="mood-chip" data-mood="dramatic">Full Pretzel!</button>
+                <button type="button" class="mood-chip" data-mood="stretch">Stretch</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEET VEEBO 5-MOOD COMIC STRIP -->
+      <section id="veebo" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Meet Veebo, Your Pretzel-Hair Sprite</h2>
+              <p>
+                Floats transparently over any macOS app across all Spaces—cheering upright streaks
+                and escalating playfully if you start turning into a shrimp.
+              </p>
+            </div>
+            <span class="pill pill-coral">5 Expressive Moods</span>
+          </div>
+
+          <div class="mood-strip">
+            <article class="comic-panel bg-mint-soft">
+              <img src="./assets/sprite-happy.png" alt="Happy Pretzel-Hair Sprite" width="112" height="112" loading="lazy" />
+              <strong>Happy &amp; Aligned</strong>
+              <p>&ldquo;Spine stacked! Looking un-pretzeled.&rdquo;</p>
+            </article>
+            <article class="comic-panel bg-sky-soft">
+              <img src="./assets/sprite-curious.png" alt="Curious Nudge Sprite" width="112" height="112" loading="lazy" />
+              <strong>Gentle Nudge</strong>
+              <p>&ldquo;Psst — glide those ears back over your shoulders.&rdquo;</p>
+            </article>
+            <article class="comic-panel bg-mustard-soft">
+              <img src="./assets/sprite-annoyed.png" alt="Grumpy Side-Eye Sprite" width="112" height="112" loading="lazy" />
+              <strong>Grumpy Side-Eye</strong>
+              <p>&ldquo;Arms crossed. We talked about this two minutes ago.&rdquo;</p>
+            </article>
+            <article class="comic-panel bg-coral-soft">
+              <img src="./assets/sprite-dramatic.png" alt="Dramatic Shocked Sprite" width="112" height="112" loading="lazy" />
+              <strong>Full Pretzel!</strong>
+              <p>&ldquo;ABORT! Your neck has left the building!&rdquo;</p>
+            </article>
+            <article class="comic-panel bg-mint-soft">
+              <img src="./assets/sprite-stretch.png" alt="Happy Stretching Sprite" width="112" height="112" loading="lazy" />
+              <strong>Stretch Coach</strong>
+              <p>&ldquo;Big overhead reach — awesome desk reset!&rdquo;</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES BENTO -->
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Packed With Real Biomechanics (Disguised as Fun)</h2>
+              <p>Built as a native Swift macOS app with a frozen Python + MediaPipe vision core.</p>
+            </div>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="feature-badge bg-mustard-soft">Voice-Guided Setup</span>
+              <h3>30-Second Voice Onboarding</h3>
+              <p>
+                Natural neural voice walks you through camera check and a 3-second hands-free
+                countdown so you can sit back into your real posture while locking your baseline.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-badge bg-mint-soft">Front &amp; 45° Angle</span>
+              <h3>Angle-Agnostic 3D Posture</h3>
+              <p>
+                Works straight-on (using 3D Z-depth + head-scale tracking) or with your MacBook
+                angled at 45°—catching tech-neck, chin-up hyperextension, and chair C-slump.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-badge bg-sky-soft">Zero False-Alarm Rage</span>
+              <h3>Smart Activity Leeway</h3>
+              <p>
+                MediaPipe + EfficientDet automatically spot eating, drinking, phone checks, and
+                stretching—pausing slouch debt so Pretzel never nags during lunch.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-badge bg-coral-soft">360° Interactive</span>
+              <h3>Cel-Shaded 3D Spine Buddy</h3>
+              <p>
+                Open the native Posture Studio anytime to drag your live 3D mannequin 360° and
+                watch cervical neck &amp; torso alignment gauges respond in real time.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-badge bg-mint-soft">Live Vision Coach</span>
+              <h3>Guided Stretch Coach</h3>
+              <p>
+                5 camera-tracked exercises (Overhead Reach, Chest Opener, Chin Tucks, Shoulder
+                Shrugs rep counter, Neck Side Tilts) plus a 1-click 3-Step Desk Reset.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-badge bg-mustard-soft">Native Menu Bar</span>
+              <h3>Meeting Mode (🔕 Shh)</h3>
+              <p>
+                Close the Studio window (⌘W) to run quietly in the menu bar. One click mutes all
+                spoken prompts during calls—switching to a subtle, polite chime only.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRIVACY MANIFESTO -->
+      <section class="section">
+        <div class="container">
+          <div class="privacy-banner">
+            <img
+              src="./assets/pretzel-logo.jpg"
+              alt="Pretzel tangled stick-figure badge"
+              width="82"
+              height="82"
+              loading="lazy"
+              class="privacy-stamp"
+            />
+            <div>
+              <h2>100% Local on Your Mac. Literally Zero Cloud.</h2>
+              <p>
+                MediaPipe pose &amp; object vision runs locally on Apple Silicon. Camera frames are
+                processed in memory and immediately discarded—never recorded, never uploaded, no
+                accounts, and no telemetry.
+              </p>
+            </div>
+            <a
+              href="https://github.com/pri-te-sh/pretzel"
+              target="_blank"
+              rel="noreferrer"
+              class="btn"
+            >
+              Inspect Source Code
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIRECT DOWNLOAD & 3-STEP INSTALL -->
+      <section id="download" class="section">
+        <div class="container">
+          <div class="install-card">
+            <div class="section-head" style="margin-bottom: 0;">
+              <div>
+                <h2>Download &amp; Un-Pretzel in 60 Seconds</h2>
+                <p>Standalone macOS Apple Silicon app—no Python, Node, or terminal setup needed.</p>
+              </div>
+              <a
+                id="footer-dmg-btn"
+                href="https://github.com/pri-te-sh/pretzel/releases/download/v0.2.0/Pretzel-0.2.0-macOS-arm64.dmg"
+                download
+                class="btn btn-coral btn-download-big"
+              >
+                ⬇ Download Pretzel-0.2.0-macOS-arm64.dmg
+              </a>
+            </div>
+
+            <div class="steps-row">
+              <div class="step-box">
+                <span class="step-num">1</span>
+                <h3>Download the .dmg</h3>
+                <p>
+                  Grab the standalone 103 MB Apple Silicon disk image directly from GitHub
+                  Releases.
+                </p>
+              </div>
+              <div class="step-box">
+                <span class="step-num">2</span>
+                <h3>Drag to Applications</h3>
+                <p>
+                  Open the installer and drag <strong>Pretzel.app</strong> into your
+                  <strong>Applications</strong> folder.
+                </p>
+              </div>
+              <div class="step-box">
+                <span class="step-num">3</span>
+                <h3>Launch &amp; Calibrate</h3>
+                <p>
+                  Open Pretzel via Spotlight (⌘Space), allow local Camera access, and follow
+                  Veebo&apos;s 30-second voice wizard!
+                </p>
+              </div>
+            </div>
+
+            <div class="gatekeeper-note">
+              <div>
+                <strong>Open-source unsigned build tip:</strong> If macOS Gatekeeper asks on first
+                launch, right-click <strong>Pretzel.app → Open</strong>, or run once:
+                <code>xattr -cr /Applications/Pretzel.app</code>
+              </div>
+              <button type="button" id="copy-cmd-btn" class="btn btn-sm">
+                Copy Command
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <span>🥨 Pretzel — Built with bad desk posture, MediaPipe, Swift, and too much coffee.</span>
+          <div class="footer-links">
+            <a href="https://github.com/pri-te-sh/pretzel" target="_blank" rel="noreferrer">GitHub Repo</a>
+            <a href="https://github.com/pri-te-sh/pretzel/releases" target="_blank" rel="noreferrer">All Releases</a>
+            <a href="https://github.com/pri-te-sh/pretzel/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const MOODS = {
+          happy: {
+            label: "Mood: Happy",
+            img: "./assets/sprite-happy.png",
+            alt: "Veebo smiling with a cheerful thumbs up",
+            speech: "Looking un-pretzeled! Keep that spine tall and I'll stay quietly in your menu bar."
+          },
+          curious: {
+            label: "Mood: Gentle Nudge",
+            img: "./assets/sprite-curious.png",
+            alt: "Veebo pointing up with a curious question mark",
+            speech: "Psst — your head is drifting ahead of your shoulders. Glide those ears back into neutral!"
+          },
+          annoyed: {
+            label: "Mood: Grumpy Side-Eye",
+            img: "./assets/sprite-annoyed.png",
+            alt: "Veebo crossing stubby arms with furrowed brows",
+            speech: "Seriously? We un-kinked your neck two minutes ago. Sit tall before I go full dramatic."
+          },
+          dramatic: {
+            label: "Mood: FULL PRETZEL!",
+            img: "./assets/sprite-dramatic.png",
+            alt: "Veebo throwing arms up in dramatic comic shock",
+            speech: "CODE RED! Full Pretzel posture detected! Uncurl that spine immediately!"
+          },
+          stretch: {
+            label: "Mood: Stretch Coach",
+            img: "./assets/sprite-stretch.png",
+            alt: "Veebo stretching both arms high overhead with sparkles",
+            speech: "Big overhead reach — hold for 5 seconds! Your shoulders are going to thank you."
+          }
+        };
+
+        const ORDER = ["happy", "curious", "annoyed", "dramatic", "stretch"];
+        let currentIdx = 0;
+
+        const spriteEl = document.getElementById("hero-sprite");
+        const speechEl = document.getElementById("hero-speech");
+        const badgeEl = document.getElementById("stage-mood-badge");
+        const chips = Array.from(document.querySelectorAll(".mood-chip"));
+
+        // Preload all 5 sprites so clicks swap instantaneously
+        Object.values(MOODS).forEach((m) => {
+          const pre = new Image();
+          pre.src = m.img;
+        });
+
+        function setMood(key) {
+          const m = MOODS[key] || MOODS.happy;
+          currentIdx = Math.max(0, ORDER.indexOf(key));
+          spriteEl.src = m.img;
+          spriteEl.alt = m.alt;
+          spriteEl.className = "hero-sprite mood-" + key;
+          speechEl.textContent = m.speech;
+          badgeEl.textContent = m.label;
+          chips.forEach((c) => c.classList.toggle("active", c.dataset.mood === key));
+        }
+
+        chips.forEach((chip) => {
+          chip.addEventListener("click", () => setMood(chip.dataset.mood));
+        });
+
+        function boopNext() {
+          const next = ORDER[(currentIdx + 1) % ORDER.length];
+          setMood(next);
+        }
+
+        document.getElementById("boop-btn").addEventListener("click", boopNext);
+        spriteEl.addEventListener("click", boopNext);
+
+        // Persistent Pause Motion toggle (WCAG 2.2.2)
+        const motionBtn = document.getElementById("motion-toggle");
+        let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function syncMotion() {
+          document.body.classList.toggle("motion-paused", paused);
+          motionBtn.textContent = paused ? "Resume Motion" : "Pause Motion";
+        }
+        syncMotion();
+        motionBtn.addEventListener("click", () => {
+          paused = !paused;
+          syncMotion();
+        });
+
+        // Copy Gatekeeper xattr command
+        const copyBtn = document.getElementById("copy-cmd-btn");
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText("xattr -cr /Applications/Pretzel.app");
+            copyBtn.textContent = "Copied ✓";
+            setTimeout(() => (copyBtn.textContent = "Copy Command"), 2200);
+          } catch {
+            copyBtn.textContent = "Run in Terminal";
+          }
+        });
+
+        // Dynamically stay pointed at the latest GitHub Release .dmg if newer versions ship!
+        fetch("https://api.github.com/repos/pri-te-sh/pretzel/releases/latest")
+          .then((r) => (r.ok ? r.json() : null))
+          .then((rel) => {
+            if (!rel || !Array.isArray(rel.assets)) return;
+            const dmg = rel.assets.find((a) => a.name && a.name.endsWith(".dmg"));
+            if (!dmg || !dmg.browser_download_url) return;
+            const mb = Math.round((dmg.size || 0) / (1024 * 1024));
+            ["nav-dmg-btn", "hero-dmg-btn", "footer-dmg-btn"].forEach((id) => {
+              const el = document.getElementById(id);
+              if (el) el.href = dmg.browser_download_url;
+            });
+            const footerBtn = document.getElementById("footer-dmg-btn");
+            if (footerBtn) footerBtn.textContent = "⬇ Download " + dmg.name;
+            const metaVer = document.getElementById("dmg-meta-ver");
+            if (metaVer && mb > 0) metaVer.textContent = rel.tag_name + " · " + mb + " MB";
+          })
+          .catch(() => {});
+      })();
+    </script>
+  </body>
+</html>
