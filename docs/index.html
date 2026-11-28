@@ -496,6 +496,7 @@
       /* ==================== Section Headings ==================== */
       .section {
         padding: 30px 0;
+        scroll-margin-top: 96px;
       }
 
       .section-head {
@@ -1917,9 +1918,9 @@
             ctx.beginPath();
             ctx.moveTo(pa.sx + nx * rA, pa.sy + ny * rA);
             ctx.lineTo(pb.sx + nx * rB, pb.sy + ny * rB);
-            ctx.arc(pb.sx, pb.sy, rB, Math.atan2(ny, nx), Math.atan2(-ny, -nx), false);
+            ctx.arc(pb.sx, pb.sy, rB, Math.atan2(ny, nx), Math.atan2(-ny, -nx), true);
             ctx.lineTo(pa.sx - nx * rA, pa.sy - ny * rA);
-            ctx.arc(pa.sx, pa.sy, rA, Math.atan2(-ny, -nx), Math.atan2(ny, nx), false);
+            ctx.arc(pa.sx, pa.sy, rA, Math.atan2(-ny, -nx), Math.atan2(ny, nx), true);
             ctx.closePath();
             ctx.fill(); ctx.stroke(); ctx.restore();
           }
