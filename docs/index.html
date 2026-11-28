@@ -762,9 +762,263 @@
         text-decoration-thickness: 2px;
       }
 
+      /* ==================== Interactive 3D Biomechanics Science Lab ==================== */
+      .science-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.95fr);
+        gap: 20px;
+        align-items: stretch;
+      }
+
+      .lab-canvas-card {
+        background: var(--card);
+        border: 3px solid var(--ink);
+        border-radius: 24px;
+        padding: 18px;
+        box-shadow: 7px 7px 0 var(--ink);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .lab-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .lab-seg {
+        display: inline-flex;
+        padding: 3px;
+        gap: 3px;
+        border-radius: 12px;
+        background: var(--paper);
+        border: 2px solid var(--ink);
+      }
+
+      .lab-seg button {
+        border: none;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.74rem;
+        font-weight: 800;
+        padding: 5px 9px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      .lab-seg button.active {
+        background: var(--mustard);
+        box-shadow: inset 0 0 0 1.5px var(--ink);
+      }
+
+      .lab-seg button.active-mint {
+        background: var(--mint);
+        box-shadow: inset 0 0 0 1.5px var(--ink);
+      }
+
+      .lab-3d-frame {
+        position: relative;
+        width: 100%;
+        height: 360px;
+        border-radius: 18px;
+        border: 2.5px solid var(--ink);
+        background: #fff9ec;
+        overflow: hidden;
+      }
+
+      .lab-3d-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: grab;
+        touch-action: none;
+      }
+
+      .lab-3d-canvas:active {
+        cursor: grabbing;
+      }
+
+      .lab-tag {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      .lab-slider-panel {
+        background: var(--mustard-soft);
+        border: 2.5px solid var(--ink);
+        border-radius: 16px;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .lab-slider-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .lab-slider-head label {
+        font-size: 0.86rem;
+        font-weight: 900;
+      }
+
+      .lab-load-readout {
+        font-size: 1.05rem;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .lab-slider-panel input[type="range"] {
+        width: 100%;
+        cursor: pointer;
+      }
+
+      .lab-preset-row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .lab-load-fact {
+        margin: 0;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .science-pillars {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .pillar-card {
+        background: var(--card);
+        border: 2.5px solid var(--ink);
+        border-radius: 18px;
+        padding: 15px 17px;
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+
+      .pillar-card h3 {
+        margin: 0 0 4px;
+        font-size: 0.96rem;
+        font-weight: 900;
+      }
+
+      .pillar-card p {
+        margin: 0;
+        font-size: 0.83rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .citations-strip {
+        margin-top: 16px;
+        padding: 14px 18px;
+        border-radius: 16px;
+        border: 2px dashed rgba(22, 22, 26, 0.32);
+        background: var(--card);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .citations-strip strong {
+        color: var(--ink);
+      }
+
+      /* ==================== Privacy-Safe Studio Screenshots & GIF Showcase ==================== */
+      .showcase-card {
+        background: var(--card);
+        border: 3px solid var(--ink);
+        border-radius: 26px;
+        padding: 22px;
+        box-shadow: 8px 8px 0 var(--ink);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .showcase-tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .showcase-tab {
+        padding: 8px 14px;
+        border-radius: 12px;
+        border: 2.5px solid var(--ink);
+        background: var(--paper);
+        color: var(--ink);
+        font: inherit;
+        font-size: 0.82rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 3px 3px 0 var(--ink);
+        transition: transform 0.18s ease-out, background-color 0.14s ease;
+      }
+
+      .showcase-tab:hover {
+        transform: translateY(-1.5px);
+        background: var(--mustard-soft);
+      }
+
+      .showcase-tab.active {
+        background: var(--mustard);
+      }
+
+      .showcase-stage {
+        border-radius: 18px;
+        border: 2.5px solid var(--ink);
+        background: var(--paper);
+        overflow: hidden;
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+
+      .showcase-stage img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 620px;
+        object-fit: contain;
+        background: var(--paper);
+      }
+
+      .showcase-caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 12px 16px;
+        border-top: 2.5px solid var(--ink);
+        background: var(--mustard-soft);
+        font-size: 0.86rem;
+        font-weight: 700;
+      }
+
       /* ==================== Responsive ==================== */
       @media (max-width: 980px) {
         .hero-grid,
+        .science-grid,
         .feature-grid,
         .steps-row,
         .privacy-banner {
@@ -813,6 +1067,8 @@
           </a>
 
           <div class="nav-links">
+            <a href="#science" class="nav-link">The Science</a>
+            <a href="#showcase" class="nav-link">Live Mechanics</a>
             <a href="#veebo" class="nav-link">Meet Veebo</a>
             <a href="#features" class="nav-link">Features</a>
             <a href="#download" class="nav-link">Install</a>
@@ -890,11 +1146,8 @@
 
               <div class="hero-meta">
                 <span>Apple Silicon (arm64)</span>
-                <span>•</span>
                 <span>macOS 13+ Native Swift</span>
-                <span>•</span>
                 <span id="dmg-meta-ver">v0.2.0 · 103 MB</span>
-                <span>•</span>
                 <span>MIT License</span>
               </div>
             </div>
@@ -906,7 +1159,10 @@
               <div class="stage-top">
                 <span class="pill pill-mustard" id="stage-mood-badge">Mood: Happy</span>
                 <button type="button" id="boop-btn" class="btn btn-sm btn-mustard">
-                  ✨ Boop Veebo!
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2z" />
+                  </svg>
+                  <span>Boop Veebo!</span>
                 </button>
               </div>
 
@@ -937,6 +1193,162 @@
                 <button type="button" class="mood-chip" data-mood="stretch">Stretch</button>
               </div>
             </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE 3D BIOMECHANICS & RESEARCH LAB -->
+      <section id="science" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>The Science Behind Pretzel (Try the Live 3D Spine!)</h2>
+              <p>
+                Drag the 3D mannequin 360° or slide the neck angle below to see how cervical flexion
+                multiplies spinal load—the exact geometry Pretzel measures locally at 5 FPS.
+              </p>
+            </div>
+            <span class="pill pill-mint">Peer-Reviewed Biomechanics</span>
+          </div>
+
+          <div class="science-grid">
+            <div class="lab-canvas-card">
+              <div class="lab-toolbar">
+                <div class="lab-seg" role="group" aria-label="3D model mode">
+                  <button type="button" class="lab-mode active-mint" data-lab-mode="both">Body+Stick</button>
+                  <button type="button" class="lab-mode" data-lab-mode="body">Body</button>
+                  <button type="button" class="lab-mode" data-lab-mode="stick">Stick</button>
+                </div>
+                <div class="lab-seg" role="group" aria-label="3D camera angle">
+                  <button type="button" class="lab-cam active" data-lab-cam="side">Side</button>
+                  <button type="button" class="lab-cam" data-lab-cam="iso">3/4 Iso</button>
+                  <button type="button" class="lab-cam" data-lab-cam="front">Front</button>
+                  <button type="button" id="lab-orbit-btn">Orbit</button>
+                </div>
+              </div>
+
+              <div class="lab-3d-frame">
+                <canvas
+                  id="lab-3d-canvas"
+                  class="lab-3d-canvas"
+                  aria-label="Interactive 3D biomechanics skeleton. Drag to orbit 360 degrees."
+                ></canvas>
+                <span class="pill pill-mustard lab-tag" id="lab-status-pill">NEUTRAL STACK · DRAG 360°</span>
+              </div>
+
+              <div class="lab-slider-panel">
+                <div class="lab-slider-head">
+                  <label for="flexion-slider">Forward Neck Flexion (Hansraj Model)</label>
+                  <span class="lab-load-readout" id="lab-load-readout">0° → 11 lbs</span>
+                </div>
+                <input
+                  id="flexion-slider"
+                  type="range"
+                  min="0"
+                  max="60"
+                  step="1"
+                  value="0"
+                />
+                <div class="lab-preset-row">
+                  <button type="button" class="mood-chip active" data-lab-preset="aligned">Upright (0°)</button>
+                  <button type="button" class="mood-chip" data-lab-preset="techneck">Tech Neck (30°)</button>
+                  <button type="button" class="mood-chip" data-lab-preset="slump">Chair C-Slump</button>
+                  <button type="button" class="mood-chip" data-lab-preset="pretzel">Full Pretzel (55°)</button>
+                </div>
+                <p class="lab-load-fact" id="lab-load-fact">
+                  Neutral alignment: ears stacked over shoulders (~11 lbs / 5 kg normal head weight).
+                </p>
+              </div>
+            </div>
+
+            <div class="science-pillars">
+              <article class="pillar-card">
+                <h3>1. Hansraj Cervical Torque Curve (0° → 60°)</h3>
+                <p>
+                  Every 15° your head drifts ahead of your shoulders dramatically increases torque on
+                  the C4–C7 vertebrae: <strong>11 lbs at 0° → 27 lbs at 15° → 40 lbs at 30° → 49 lbs
+                  at 45° → 60 lbs at 60°</strong>. Pretzel flags forward drift early before muscle
+                  fatigue locks in.
+                </p>
+              </article>
+
+              <article class="pillar-card">
+                <h3>2. Angle-Agnostic 3D Fusion (Front vs. 45° Auto-Switch)</h3>
+                <p>
+                  A <code>frontality</code> score detects whether your laptop is angled at 45° or
+                  straight-on. At 45°, Pretzel measures the 2D Craniovertebral ear-to-shoulder angle
+                  (<code>CVA</code>); straight-on, it fuses MediaPipe 3D world-landmark
+                  <code>neck_depth_z</code> with apparent <code>head_scale_ratio</code> deltas.
+                </p>
+              </article>
+
+              <article class="pillar-card">
+                <h3>3. Dual-Axis Cervical Guard (Forward + Chin-Up)</h3>
+                <p>
+                  Many naive posture trackers reward users for tilting their chin upward. Pretzel
+                  independently measures both <code>neck_angle_deg</code> and
+                  <code>chin_tilt_deg</code> so you get gentle cues for both forward-head drift and
+                  upward cervical hyperextension.
+                </p>
+              </article>
+
+              <article class="pillar-card">
+                <h3>4. EMA Motion Gating &amp; Leaky-Bucket Hysteresis</h3>
+                <p>
+                  Raw 5 FPS keypoints jitter constantly. Pretzel computes velocity on EMA-smoothed
+                  joints, pauses debt during real movement/eating/phone glances (via EfficientDet),
+                  and uses Schmitt-trigger hysteresis so recovery always drains cleanly with zero
+                  false-alarm loops.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="citations-strip">
+            <strong>Research &amp; Ergonomic References:</strong>
+            <span>• Hansraj, K. K. (2014). <em>Assessment of Stresses in the Cervical Spine Caused by Posture and Position of the Head.</em> Surgical Technology International, 25, 277–279.</span>
+            <span>• Kuo, Y. L., Tully, E. A., &amp; Galea, M. P. (2009). <em>Video analysis of sagittal spinal posture in healthy young and older adults</em> (Craniovertebral Angle benchmarks).</span>
+            <span>• Bazarevsky, V., et al. (2020). <em>BlazePose: On-device Real-time Body Pose Tracking.</em> Google Research / MediaPipe Tasks.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRIVACY-SAFE LIVE STUDIO SCREENSHOTS & ANIMATED GIF SHOWCASE -->
+      <section id="showcase" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Inside Pretzel Studio (Zero-Face 3D Captures)</h2>
+              <p>
+                Real captures of the native macOS Studio running in 3D Buddy mode—watch the animated
+                biomechanics loop or inspect exact telemetry states.
+              </p>
+            </div>
+            <span class="pill pill-coral">Real App Captures</span>
+          </div>
+
+          <div class="showcase-card">
+            <div class="showcase-tabs" role="tablist" aria-label="Studio mechanics showcase">
+              <button type="button" class="showcase-tab active" data-shot="gif">▶ Animated 3D Mechanics Loop (GIF)</button>
+              <button type="button" class="showcase-tab" data-shot="neck">2. Forward-Neck ("Turtle Neck") Alert</button>
+              <button type="button" class="showcase-tab" data-shot="slump">3. Chair C-Slump Detection</button>
+              <button type="button" class="showcase-tab" data-shot="aligned">4. Neutral Upright Stack</button>
+            </div>
+
+            <div class="showcase-stage">
+              <img
+                id="showcase-img"
+                src="./assets/pretzel-3d-mechanics.gif"
+                alt="Animated 3D posture skeleton and biomechanics telemetry loop showing Neutral Stack, Forward-Neck Drift, Chair C-Slump, and Un-Pretzelled recovery"
+                loading="lazy"
+              />
+              <div class="showcase-caption">
+                <span id="showcase-caption-text">
+                  <strong>Animated 3D Mechanics Loop:</strong> MediaPipe 3D joints track ear-over-shoulder alignment, virtual chair backrest drift, and Hansraj cervical load in real time.
+                </span>
+                <span class="pill pill-mint" id="showcase-badge">Live 3D Loop</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1275,6 +1687,375 @@
             if (metaVer && mb > 0) metaVer.textContent = rel.tag_name + " · " + mb + " MB";
           })
           .catch(() => {});
+
+        // ==================== STUDIO SCREENSHOT / GIF SHOWCASE SWITCHER ====================
+        const SHOTS = {
+          gif: {
+            src: "./assets/pretzel-3d-mechanics.gif",
+            alt: "Animated 3D posture skeleton and biomechanics telemetry loop showing Neutral Stack, Forward-Neck Drift, Chair C-Slump, and Un-Pretzelled recovery",
+            badge: "Live 3D Loop",
+            caption: "<strong>Animated 3D Mechanics Loop:</strong> MediaPipe 3D joints track ear-over-shoulder alignment, virtual chair backrest drift, and Hansraj cervical load in real time."
+          },
+          neck: {
+            src: "./assets/shot-forward-neck.png",
+            alt: "Pretzel Studio 3D Buddy in Side view detecting Forward-Neck Turtle Neck drift with coral neck indicator and dramatic Veebo alert",
+            badge: "Forward-Neck +12.9°",
+            caption: "<strong>Forward-Neck Detection:</strong> Side-profile 3D Buddy highlights the cervical column in coral as ears drift off the dashed green plumb-line, filling the Patience Meter and triggering Veebo."
+          },
+          slump: {
+            src: "./assets/shot-chair-slump.png",
+            alt: "Pretzel Studio 3D Buddy detecting reclined Chair C-Slump with rounded spine off plumb-line and dramatic Veebo alert",
+            badge: "C-Slump Detected",
+            caption: "<strong>Chair C-Slump Detection:</strong> Torso angle & hip-to-shoulder compression catch reclined chair slouching even when forward neck drift looks subtle."
+          },
+          aligned: {
+            src: "./assets/shot-aligned.png",
+            alt: "Pretzel Studio 3D Buddy in Iso view showing upright spine stacked along the green plumb-line with happy Veebo",
+            badge: "Un-Pretzeled!",
+            caption: "<strong>Neutral Upright Studio:</strong> Interactive 360° 3D Buddy, Score Ring, Sit/Stand split, and dual Neck & Chin alignment gauges—all in one bright single-screen native macOS app."
+          }
+        };
+
+        const shotImg = document.getElementById("showcase-img");
+        const shotCap = document.getElementById("showcase-caption-text");
+        const shotBadge = document.getElementById("showcase-badge");
+        const shotTabs = Array.from(document.querySelectorAll(".showcase-tab"));
+
+        shotTabs.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.shot;
+            const s = SHOTS[key];
+            if (!s) return;
+            shotImg.src = s.src;
+            shotImg.alt = s.alt;
+            shotCap.innerHTML = s.caption;
+            shotBadge.textContent = s.badge;
+            shotTabs.forEach((t) => t.classList.toggle("active", t === btn));
+          });
+        });
+
+        // ==================== LIVE INTERACTIVE 3D BIOMECHANICS CANVAS ====================
+        const canvas = document.getElementById("lab-3d-canvas");
+        const ctx = canvas && canvas.getContext("2d");
+        const slider = document.getElementById("flexion-slider");
+        const loadReadout = document.getElementById("lab-load-readout");
+        const loadFact = document.getElementById("lab-load-fact");
+        const labPill = document.getElementById("lab-status-pill");
+        const modeBtns = Array.from(document.querySelectorAll("[data-lab-mode]"));
+        const camBtns = Array.from(document.querySelectorAll("[data-lab-cam]"));
+        const presetBtns = Array.from(document.querySelectorAll("[data-lab-preset]"));
+        const orbitBtn = document.getElementById("lab-orbit-btn");
+
+        if (canvas && ctx) {
+          const CAM_ANGLES = {
+            side: { yaw: 1.46, pitch: 0.08 },
+            iso: { yaw: 0.72, pitch: 0.16 },
+            front: { yaw: 0.0, pitch: 0.08 }
+          };
+
+          const sim = {
+            mode: "both",
+            yaw: CAM_ANGLES.side.yaw,
+            pitch: CAM_ANGLES.side.pitch,
+            targetYaw: CAM_ANGLES.side.yaw,
+            targetPitch: CAM_ANGLES.side.pitch,
+            autoOrbit: false,
+            dragging: false,
+            lastX: 0,
+            lastY: 0,
+            targetDeg: 0,
+            curDeg: 0,
+            targetSlump: 0,
+            curSlump: 0
+          };
+
+          function hansrajLbs(deg) {
+            const pts = [[0, 11], [15, 27], [30, 40], [45, 49], [60, 60]];
+            const d = Math.max(0, Math.min(60, deg));
+            for (let i = 0; i < pts.length - 1; i++) {
+              const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+              if (d <= x1) return y0 + (y1 - y0) * ((d - x0) / (x1 - x0));
+            }
+            return 60;
+          }
+
+          function updateReadout(deg, slump) {
+            const lbs = Math.round(hansrajLbs(deg));
+            const kg = Math.round(lbs * 0.4536);
+            loadReadout.textContent = `${Math.round(deg)}° → ${lbs} lbs (${kg} kg)`;
+            if (slump > 0.5) {
+              labPill.textContent = "CHAIR C-SLUMP · DRAG 360°";
+              labPill.className = "pill pill-coral lab-tag";
+              loadFact.textContent = "Reclined C-slump collapses lumbar support and pulls shoulders off the backrest.";
+            } else if (deg >= 35) {
+              labPill.textContent = "FULL PRETZEL ALERT · DRAG 360°";
+              labPill.className = "pill pill-coral lab-tag";
+              loadFact.textContent = `~${lbs} lbs on C4–C7 — like hanging a small child or 5 bowling balls from your neck!`;
+            } else if (deg >= 16) {
+              labPill.textContent = "FORWARD-NECK DRIFT · DRAG 360°";
+              labPill.className = "pill pill-coral lab-tag";
+              loadFact.textContent = `~${lbs} lbs load — roughly ${Math.round((lbs / 11) * 10) / 10}× normal neutral head weight (Hansraj, 2014).`;
+            } else if (deg >= 8) {
+              labPill.textContent = "DRIFTING · DRAG 360°";
+              labPill.className = "pill pill-mustard lab-tag";
+              loadFact.textContent = "Mild forward drift — glide your ears back 1–2 cm over your shoulders.";
+            } else {
+              labPill.textContent = "NEUTRAL STACK · DRAG 360°";
+              labPill.className = "pill pill-mint lab-tag";
+              loadFact.textContent = "Neutral alignment: ears stacked cleanly over shoulders (~11 lbs / 5 kg normal head weight).";
+            }
+          }
+
+          slider.addEventListener("input", () => {
+            sim.targetDeg = Number(slider.value);
+            sim.targetSlump = 0;
+            presetBtns.forEach((b) => b.classList.remove("active"));
+            updateReadout(sim.targetDeg, sim.targetSlump);
+          });
+
+          presetBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const p = btn.dataset.labPreset;
+              presetBtns.forEach((b) => b.classList.toggle("active", b === btn));
+              if (p === "aligned") { sim.targetDeg = 0; sim.targetSlump = 0; }
+              else if (p === "techneck") { sim.targetDeg = 30; sim.targetSlump = 0; }
+              else if (p === "slump") { sim.targetDeg = 18; sim.targetSlump = 1; }
+              else if (p === "pretzel") { sim.targetDeg = 55; sim.targetSlump = 0.65; }
+              slider.value = String(sim.targetDeg);
+              updateReadout(sim.targetDeg, sim.targetSlump);
+            });
+          });
+
+          modeBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              sim.mode = btn.dataset.labMode;
+              modeBtns.forEach((b) => b.classList.toggle("active-mint", b === btn));
+            });
+          });
+
+          camBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const c = CAM_ANGLES[btn.dataset.labCam];
+              if (!c) return;
+              sim.targetYaw = c.yaw;
+              sim.targetPitch = c.pitch;
+              sim.autoOrbit = false;
+              orbitBtn.classList.remove("active");
+              camBtns.forEach((b) => b.classList.toggle("active", b === btn));
+            });
+          });
+
+          orbitBtn.addEventListener("click", () => {
+            sim.autoOrbit = !sim.autoOrbit;
+            orbitBtn.classList.toggle("active", sim.autoOrbit);
+          });
+
+          canvas.addEventListener("pointerdown", (e) => {
+            sim.dragging = true;
+            sim.autoOrbit = false;
+            orbitBtn.classList.remove("active");
+            sim.lastX = e.clientX;
+            sim.lastY = e.clientY;
+            canvas.setPointerCapture(e.pointerId);
+          });
+          canvas.addEventListener("pointermove", (e) => {
+            if (!sim.dragging) return;
+            sim.yaw += (e.clientX - sim.lastX) * 0.01;
+            sim.pitch = Math.max(-0.25, Math.min(1.05, sim.pitch + (e.clientY - sim.lastY) * 0.008));
+            sim.targetYaw = sim.yaw;
+            sim.targetPitch = sim.pitch;
+            sim.lastX = e.clientX;
+            sim.lastY = e.clientY;
+          });
+          canvas.addEventListener("pointerup", () => { sim.dragging = false; });
+          canvas.addEventListener("pointercancel", () => { sim.dragging = false; });
+
+          function project(pt, w, h) {
+            const cy = pt.y - 0.66;
+            const cosY = Math.cos(sim.yaw), sinY = Math.sin(sim.yaw);
+            const rx = pt.x * cosY - pt.z * sinY;
+            const rz1 = pt.x * sinY + pt.z * cosY;
+            const cosP = Math.cos(sim.pitch), sinP = Math.sin(sim.pitch);
+            const ry = cy * cosP - rz1 * sinP;
+            const rz = cy * sinP + rz1 * cosP;
+            const depth = Math.max(0.65, 2.95 - rz);
+            const focal = Math.min(w * 0.9, h * 0.92);
+            return { sx: w * 0.5 + (rx * focal) / depth, sy: h * 0.56 - (ry * focal) / depth, depth, focal };
+          }
+
+          function line3D(a, b, w, h, color, lw, dashed) {
+            const pa = project(a, w, h), pb = project(b, w, h);
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = lw;
+            ctx.lineCap = "round";
+            if (dashed) ctx.setLineDash([6, 6]);
+            ctx.beginPath();
+            ctx.moveTo(pa.sx, pa.sy);
+            ctx.lineTo(pb.sx, pb.sy);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          function capsule3D(a, b, radA, radB, fill, w, h) {
+            const pa = project(a, w, h), pb = project(b, w, h);
+            const rA = Math.max(3, (radA * pa.focal) / pa.depth);
+            const rB = Math.max(3, (radB * pb.focal) / pb.depth);
+            const dx = pb.sx - pa.sx, dy = pb.sy - pa.sy;
+            const len = Math.hypot(dx, dy);
+            ctx.save();
+            ctx.fillStyle = fill;
+            ctx.strokeStyle = "#16161a";
+            ctx.lineWidth = 2.4;
+            if (len < 1.5) {
+              ctx.beginPath();
+              ctx.arc(pa.sx, pa.sy, Math.max(rA, rB), 0, Math.PI * 2);
+              ctx.fill(); ctx.stroke(); ctx.restore();
+              return;
+            }
+            const nx = -dy / len, ny = dx / len;
+            ctx.beginPath();
+            ctx.moveTo(pa.sx + nx * rA, pa.sy + ny * rA);
+            ctx.lineTo(pb.sx + nx * rB, pb.sy + ny * rB);
+            ctx.arc(pb.sx, pb.sy, rB, Math.atan2(ny, nx), Math.atan2(-ny, -nx), false);
+            ctx.lineTo(pa.sx - nx * rA, pa.sy - ny * rA);
+            ctx.arc(pa.sx, pa.sy, rA, Math.atan2(-ny, -nx), Math.atan2(ny, nx), false);
+            ctx.closePath();
+            ctx.fill(); ctx.stroke(); ctx.restore();
+          }
+
+          function render3D() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const rect = canvas.parentElement.getBoundingClientRect();
+            const w = Math.max(220, Math.floor(rect.width));
+            const h = Math.max(220, Math.floor(rect.height));
+            if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+              canvas.width = Math.floor(w * dpr);
+              canvas.height = Math.floor(h * dpr);
+            }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            if (sim.autoOrbit && !paused && !sim.dragging) {
+              sim.yaw += 0.008;
+              sim.targetYaw = sim.yaw;
+            } else if (!sim.dragging) {
+              sim.yaw += (sim.targetYaw - sim.yaw) * 0.14;
+              sim.pitch += (sim.targetPitch - sim.pitch) * 0.14;
+            }
+            sim.curDeg += (sim.targetDeg - sim.curDeg) * 0.16;
+            sim.curSlump += (sim.targetSlump - sim.curSlump) * 0.16;
+
+            // Warm sketchbook paper + subtle dot grid
+            ctx.fillStyle = "#FFF9EC";
+            ctx.fillRect(0, 0, w, h);
+            ctx.fillStyle = "rgba(22, 22, 26, 0.065)";
+            for (let gx = 12; gx < w; gx += 22) {
+              for (let gy = 12; gy < h; gy += 22) {
+                ctx.beginPath(); ctx.arc(gx, gy, 1.1, 0, Math.PI * 2); ctx.fill();
+              }
+            }
+
+            // Floor rings + virtual chair
+            for (let ri = 0; ri < 2; ri++) {
+              const rad = ri === 0 ? 0.42 : 0.84;
+              ctx.save();
+              ctx.strokeStyle = ri === 0 ? "rgba(22,22,26,0.24)" : "rgba(22,22,26,0.12)";
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              for (let s = 0; s <= 36; s++) {
+                const a = (s / 36) * Math.PI * 2;
+                const pt = project({ x: Math.cos(a) * rad, y: -0.16, z: Math.sin(a) * rad }, w, h);
+                if (s === 0) ctx.moveTo(pt.sx, pt.sy); else ctx.lineTo(pt.sx, pt.sy);
+              }
+              ctx.stroke(); ctx.restore();
+            }
+
+            const chairCol = "rgba(124, 58, 237, 0.45)";
+            const seat = [
+              { x: -0.40, y: -0.06, z: -0.34 }, { x: 0.40, y: -0.06, z: -0.34 },
+              { x: 0.40, y: -0.06, z: 0.38 }, { x: -0.40, y: -0.06, z: 0.38 }
+            ];
+            const back = [
+              { x: -0.38, y: -0.06, z: -0.34 }, { x: 0.38, y: -0.06, z: -0.34 },
+              { x: 0.36, y: 0.96, z: -0.38 }, { x: -0.36, y: 0.96, z: -0.38 }
+            ];
+            for (let i = 0; i < 4; i++) {
+              line3D(seat[i], seat[(i + 1) % 4], w, h, chairCol, 1.6, false);
+              line3D(back[i], back[(i + 1) % 4], w, h, chairCol, 1.6, false);
+            }
+
+            // Ideal vertical ergonomic plumb-line
+            line3D({ x: 0, y: -0.16, z: 0 }, { x: 0, y: 1.72, z: 0 }, w, h, "rgba(18, 168, 118, 0.72)", 2.2, true);
+
+            const rad = (sim.curDeg * Math.PI) / 180;
+            const shZ = -0.30 * sim.curSlump + 0.08 * Math.sin(rad);
+            const shY = 1.0 - 0.18 * sim.curSlump - 0.04 * Math.sin(rad);
+            const neckLen = 0.44;
+            const hipM = { x: 0, y: 0, z: 0 };
+            const shM = { x: 0, y: shY, z: shZ };
+            const headC = { x: 0, y: shY + Math.cos(rad) * neckLen, z: shZ + Math.sin(rad) * neckLen };
+            const nose = { x: 0, y: headC.y - 0.03 - Math.sin(rad) * 0.08, z: headC.z + 0.22 };
+            const lSh = { x: -0.30, y: shY, z: shZ }, rSh = { x: 0.30, y: shY, z: shZ };
+            const lHip = { x: -0.20, y: 0, z: 0 }, rHip = { x: 0.20, y: 0, z: 0 };
+            const lKnee = { x: -0.22, y: -0.04, z: 0.50 }, rKnee = { x: 0.22, y: -0.04, z: 0.50 };
+            const lEl = { x: -0.38, y: shY - 0.38, z: shZ + 0.12 }, rEl = { x: 0.38, y: shY - 0.38, z: shZ + 0.12 };
+            const lWr = { x: -0.26, y: shY - 0.42, z: shZ + 0.44 }, rWr = { x: 0.26, y: shY - 0.42, z: shZ + 0.44 };
+
+            const neckHex = sim.curDeg >= 16 ? "#FF6B4A" : sim.curDeg >= 8 ? "#F6BE3B" : "#2CC98F";
+            const torsoHex = sim.curSlump > 0.45 ? "#FF6B4A" : "#F6BE3B";
+
+            if (sim.mode !== "stick") {
+              capsule3D(lHip, lKnee, 0.11, 0.09, "#47B5FF", w, h);
+              capsule3D(rHip, rKnee, 0.11, 0.09, "#47B5FF", w, h);
+              capsule3D(hipM, shM, 0.17, 0.19, torsoHex, w, h);
+              capsule3D(shM, headC, 0.095, 0.085, neckHex, w, h);
+              capsule3D(lSh, lEl, 0.075, 0.065, "#FFFDF8", w, h);
+              capsule3D(lEl, lWr, 0.062, 0.05, "#FFFDF8", w, h);
+              capsule3D(rSh, rEl, 0.075, 0.065, "#FFFDF8", w, h);
+              capsule3D(rEl, rWr, 0.062, 0.05, "#FFFDF8", w, h);
+            }
+
+            if (sim.mode !== "body") {
+              line3D(hipM, shM, w, h, "#16161a", 5.5, false);
+              line3D(hipM, shM, w, h, torsoHex, 2.8, false);
+              line3D(shM, headC, w, h, "#16161a", 5.5, false);
+              line3D(shM, headC, w, h, neckHex, 3.0, false);
+              line3D(lSh, rSh, w, h, "#16161a", 3.2, false);
+              line3D(lHip, rHip, w, h, "#16161a", 2.8, false);
+              line3D(lSh, lEl, w, h, "#16161a", 2.8, false);
+              line3D(lEl, lWr, w, h, "#16161a", 2.6, false);
+              line3D(rSh, rEl, w, h, "#16161a", 2.8, false);
+              line3D(rEl, rWr, w, h, "#16161a", 2.6, false);
+            }
+
+            // Head & gaze vector
+            const hp = project(headC, w, h);
+            const headR = Math.max(15, (0.19 * hp.focal) / hp.depth);
+            ctx.save();
+            ctx.fillStyle = "#FFFDF8";
+            ctx.strokeStyle = "#16161a";
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(hp.sx, hp.sy, headR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.restore();
+            line3D(headC, nose, w, h, "#FF6B4A", 3.0, false);
+
+            // Joint dots
+            [lSh, rSh, lHip, rHip, lWr, rWr, nose].forEach((pt, idx) => {
+              const p = project(pt, w, h);
+              ctx.save();
+              ctx.fillStyle = idx === 6 ? neckHex : idx < 2 ? "#F6BE3B" : "#47B5FF";
+              ctx.strokeStyle = "#16161a";
+              ctx.lineWidth = 1.8;
+              ctx.beginPath(); ctx.arc(p.sx, p.sy, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              ctx.restore();
+            });
+
+            window.requestAnimationFrame(render3D);
+          }
+
+          updateReadout(0, 0);
+          window.requestAnimationFrame(render3D);
+        }
       })();
     </script>
   </body>

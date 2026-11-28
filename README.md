@@ -36,6 +36,35 @@ Most posture apps feel like nagging corporate surveillance tools—or require mo
 
 ---
 
+## 🦴 See the 3D Spine Mechanics in Action
+
+Pretzel runs MediaPipe 3D World Landmarks locally at 5 FPS—comparing your ear-to-shoulder vector and torso lean against an ideal vertical plumb-line (with zero cloud uploads and zero recorded video).
+
+<div align="center">
+
+<img src="docs/assets/pretzel-3d-mechanics.gif" alt="Pretzel animated 3D posture skeleton and biomechanics telemetry loop" width="820" />
+
+</div>
+
+### Privacy-Safe Studio Captures (3D Buddy Mode)
+
+| Forward-Neck ("Turtle Neck") Alert | Chair C-Slump Detection | Neutral Upright Studio |
+| :---: | :---: | :---: |
+| <img src="docs/assets/shot-forward-neck.png" alt="Pretzel Forward-Neck Alert in 3D Buddy Side View" width="290" /> | <img src="docs/assets/shot-chair-slump.png" alt="Pretzel Chair C-Slump in 3D Buddy Side View" width="290" /> | <img src="docs/assets/shot-aligned.png" alt="Pretzel Neutral Aligned 3D Studio" width="290" /> |
+
+---
+
+## 🔬 The Science & Research Behind Pretzel
+
+- **Cervical Spine Load Physics ([Hansraj, 2014](https://pubmed.ncbi.nlm.nih.gov/25393825/))**: A neutral adult head exerts **10–12 lbs** on the cervical spine; at **15°** forward flexion that jumps to **27 lbs**, at **30°** to **40 lbs**, at **45°** to **49 lbs**, and at **60°** to **60 lbs**. Pretzel flags forward neck drift early before muscular fatigue sets in.
+- **Angle-Agnostic 3D Geometry**: A continuous `frontality` estimator automatically switches between 2D Craniovertebral Angle (`CVA`, Kuo et al. 2009) at 45° laptop angles and 3D `neck_depth_z` + apparent `head_scale_ratio` deltas when facing straight-on.
+- **Dual-Axis Cervical Guard**: Independently tracks `neck_angle_deg` (forward head) AND `chin_tilt_deg` (chin-up hyperextension) so overcorrecting upward is caught cleanly.
+- **Zero-Jitter Signal Processing**: Uses Exponential Moving Average (EMA) velocity gating, Schmitt-trigger hysteresis, leaky-bucket `slouch_debt`, and EfficientDet multimodal context fusion (`eating`, `drinking`, `phone`, `stretching`, `chair`) so alerts are accurate and never stuck in a loop.
+
+> Try the **live interactive 3D Spine & Hansraj Cervical Load Simulator** right in your browser at [**pri-te-sh.github.io/pretzel/#science**](https://pri-te-sh.github.io/pretzel/#science)!
+
+---
+
 ## ✨ Meet Veebo, Your Pretzel-Hair Sprite
 
 Veebo floats transparently over any macOS app across all Spaces—cheering you on when you sit tall, politely side-eyeing your neck drift, and going full comic meltdown if you ignore your posture for too long.
